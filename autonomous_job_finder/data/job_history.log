@@ -9011,3 +9011,38 @@ Code context:
 2026-11-30 09:38:38,690 - src.utils.logger - INFO - Ranking and Filtering Jobs
 2026-11-30 09:38:38,961 - src.utils.logger - INFO - Threshold: 0.5 (trained) | High matches since 2026-11-27 09:34:09: 1
 2026-11-30 09:38:38,962 - src.utils.logger - INFO - Daily crawl complete. Database updated unitl next schedule
+2026-12-01 17:11:04,213 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-12-01 17:11:04,383 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-01 17:11:04,480 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-01 17:11:04,482 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+2026-12-01 17:11:04,735 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-01 17:11:04,829 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-01 17:11:04,952 - httpx2 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-01 17:11:04,952 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-01 17:11:04,955 - src.utils.logger - INFO - Model successfully loaded from /home/runner/work/Personal-Project/Personal-Project/autonomous_job_finder/data/classifier.pkl
+2026-12-01 17:11:04,960 - src.utils.logger - INFO - LangGraph Node [Scrape]: Triggering Crawler
+2026-12-01 17:11:04,960 - src.utils.logger - INFO - Starting crawler
+2026-12-01 17:12:06,057 - src.utils.logger - ERROR - Crawl Status: FAILED | Problem: Unexpected error in _crawl_web at line 1045 in _crawl_web (../../../../../../opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/crawl4ai/async_crawler_strategy.py):
+Error: Wait condition failed: Timeout after 60000ms waiting for selector 'ul.jobs-search__results-list'
+
+Code context:
+1040                       timeout = config.wait_for_timeout if config.wait_for_timeout is not None else config.page_timeout
+1041                       await self.smart_wait(
+1042                           page, config.wait_for, timeout=timeout
+1043                       )
+1044                   except Exception as e:
+1045 →                     raise RuntimeError(f"Wait condition failed: {str(e)}")
+1046   
+1047               # Handle virtual scroll if configured (after wait_for so container exists)
+1048               if config.virtual_scroll_config:
+1049                   await self._handle_virtual_scroll(page, config.virtual_scroll_config)
+1050   
+2026-12-01 17:12:06,057 - src.utils.logger - INFO - End Crawler
+2026-12-01 17:12:06,190 - src.utils.logger - INFO - Ranking and Filtering Jobs
+2026-12-01 17:12:06,192 - src.utils.logger - INFO - No unscored jobs found
+2026-12-01 17:12:06,194 - src.utils.logger - INFO - Threshold: 0.5 (trained) | High matches since 2026-11-27 09:34:09: 1
+2026-12-01 17:12:06,195 - src.utils.logger - INFO - Reporting day! Dispatching 1 curated mathcing roles.
+2026-12-01 17:12:06,196 - src.utils.logger - INFO - LangGraph Node [Alert]: Triggering Alerter
+2026-12-01 17:12:06,196 - src.utils.logger - INFO - High-Relevance Positions Found
+2026-12-01 17:12:07,142 - src.utils.logger - INFO - Email notification successfully sent.
+2026-12-01 17:12:07,145 - src.utils.logger - INFO - Report sent for 1 jobs. Last reported date updated.
