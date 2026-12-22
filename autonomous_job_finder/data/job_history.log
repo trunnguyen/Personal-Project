@@ -9481,3 +9481,24 @@ Code context:
 2026-12-21 07:02:37,587 - src.utils.logger - INFO - Ranking and Filtering Jobs
 2026-12-21 07:02:38,770 - src.utils.logger - INFO - Threshold: 0.5 (trained) | High matches since 2026-12-15 20:09:23: 3
 2026-12-21 07:02:38,771 - src.utils.logger - INFO - Daily crawl complete. Database updated unitl next schedule
+2026-12-22 07:26:52,703 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2026-12-22 07:26:52,776 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-22 07:26:52,815 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-22 07:26:52,817 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+2026-12-22 07:26:53,039 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-22 07:26:53,082 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-22 07:26:53,148 - httpx2 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-22 07:26:53,148 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-22 07:26:53,151 - src.utils.logger - INFO - Model successfully loaded from /home/runner/work/Personal-Project/Personal-Project/autonomous_job_finder/data/classifier.pkl
+2026-12-22 07:26:53,156 - src.utils.logger - INFO - LangGraph Node [Scrape]: Triggering Crawler
+2026-12-22 07:26:53,156 - src.utils.logger - INFO - Starting crawler
+2026-12-22 07:27:00,383 - src.utils.logger - INFO - Crawler ran successfully | Time : 6.43 seconds
+2026-12-22 07:27:04,413 - src.utils.logger - INFO - Data Sync: found 60 total jobs. 19 new jobs saved to .db and .csv
+2026-12-22 07:27:04,413 - src.utils.logger - INFO - End Crawler
+2026-12-22 07:27:04,586 - src.utils.logger - INFO - Ranking and Filtering Jobs
+2026-12-22 07:27:05,624 - src.utils.logger - INFO - Threshold: 0.5 (trained) | High matches since 2026-12-15 20:09:23: 4
+2026-12-22 07:27:05,625 - src.utils.logger - INFO - Reporting day! Dispatching 4 curated mathcing roles.
+2026-12-22 07:27:05,626 - src.utils.logger - INFO - LangGraph Node [Alert]: Triggering Alerter
+2026-12-22 07:27:05,626 - src.utils.logger - INFO - High-Relevance Positions Found
+2026-12-22 07:27:07,175 - src.utils.logger - INFO - Email notification successfully sent.
+2026-12-22 07:27:07,177 - src.utils.logger - INFO - Report sent for 4 jobs. Last reported date updated.
