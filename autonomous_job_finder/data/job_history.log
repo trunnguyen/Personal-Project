@@ -9716,3 +9716,20 @@ Code context:
 2027-01-01 08:01:04,549 - src.utils.logger - INFO - High-Relevance Positions Found
 2027-01-01 08:01:05,494 - src.utils.logger - INFO - Email notification successfully sent.
 2027-01-01 08:01:05,496 - src.utils.logger - INFO - Report sent for 1 jobs. Last reported date updated.
+2027-01-02 07:39:15,127 - sentence_transformers.base.model - INFO - No device provided, using cpu
+2027-01-02 07:39:15,154 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2027-01-02 07:39:15,177 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2027-01-02 07:39:15,178 - sentence_transformers.base.model - INFO - Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+2027-01-02 07:39:15,313 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2027-01-02 07:39:15,333 - httpx2 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2027-01-02 07:39:15,370 - httpx2 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2027-01-02 07:39:15,370 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2027-01-02 07:39:15,372 - src.utils.logger - INFO - Model successfully loaded from /home/runner/work/Personal-Project/Personal-Project/autonomous_job_finder/data/classifier.pkl
+2027-01-02 07:39:15,376 - src.utils.logger - INFO - LangGraph Node [Scrape]: Triggering Crawler
+2027-01-02 07:39:15,376 - src.utils.logger - INFO - Starting crawler
+2027-01-02 07:39:22,613 - src.utils.logger - INFO - Crawler ran successfully | Time : 6.75 seconds
+2027-01-02 07:39:25,578 - src.utils.logger - INFO - Data Sync: found 60 total jobs. 8 new jobs saved to .db and .csv
+2027-01-02 07:39:25,578 - src.utils.logger - INFO - End Crawler
+2027-01-02 07:39:25,658 - src.utils.logger - INFO - Ranking and Filtering Jobs
+2027-01-02 07:39:25,964 - src.utils.logger - INFO - Threshold: 0.5 (trained) | High matches since 2027-01-01 08:01:05: 0
+2027-01-02 07:39:25,965 - src.utils.logger - INFO - Daily crawl complete. Database updated unitl next schedule
